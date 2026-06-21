@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seamus HSK 1 Lesson 6-7 Game</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,'Microsoft YaHei','Noto Sans SC',sans-serif;color:#111}body{background:linear-gradient(rgba(0,0,0,.46),rgba(0,0,0,.58)),url('https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=1600&q=80') center/cover fixed no-repeat}.wrap{max-width:1000px;margin:0 auto;padding:28px 16px}.card{background:rgba(255,255,255,.95);border-radius:26px;padding:28px;box-shadow:0 18px 50px rgba(0,0,0,.35);min-height:420px}h1,h2,h3{text-align:center;margin:8px 0 18px}.subtitle{text-align:center;font-size:19px;line-height:1.7}.center{text-align:center}.btn{border:0;border-radius:15px;padding:14px 24px;font-size:18px;font-weight:800;cursor:pointer;background:#111;color:#fff;margin:8px}.btn:disabled{opacity:.5;cursor:not-allowed}.pill{background:#111;color:white;border-radius:999px;padding:8px 15px;font-weight:800}.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.progress{text-align:center;font-weight:800;margin:10px}.question{font-size:26px;text-align:center;line-height:1.7;margin:22px 0}.hanzi{display:block;font-size:28px;font-weight:900;line-height:1.15}.pinyin{display:block;font-size:15px;color:#555;margin-top:3px}.small .hanzi{font-size:20px}.small .pinyin{font-size:13px}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}.option{border:3px solid #ddd;border-radius:18px;background:white;padding:16px;cursor:pointer;text-align:center;font-size:18px;min-height:78px}.correct{border-color:#13a35b!important;background:#eafff2!important}.wrong{border-color:#d93025!important;background:#fff0ee!important}.feedback{text-align:center;font-weight:900;font-size:18px;min-height:32px;margin:12px}.hidden{display:none!important}.sentence{text-align:center;font-size:26px;line-height:1.9}.blank{display:inline-block;min-width:105px;border-bottom:3px solid #111;margin:0 6px}.tileBank,.answerArea{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:84px;margin:16px 0;padding:14px;border-radius:16px;background:rgba(0,0,0,.06)}.tile{background:white;border:2px solid #aaa;border-radius:14px;padding:10px 14px;cursor:grab;min-width:78px;text-align:center;touch-action:none}.answerBox{min-width:92px;min-height:74px;border:3px dashed #999;border-radius:14px;background:white;display:flex;align-items:center;justify-content:center}.inputBox{width:100%;font-size:20px;padding:14px;border:3px solid #ccc;border-radius:14px;margin:10px 0}.score{font-size:42px;font-weight:900;text-align:center}.note{text-align:center;color:#555;font-size:14px;line-height:1.5}.fallback{display:block}.ready .fallback{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="app">
+    <div class="fallback">
+      <h1>Welcome, Seamus!</h1>
+      <p class="subtitle">HSK 1 Lesson 6-7 Chinese Challenge<br>Practice vocabulary, grammar, translation, and pinyin sentences.</p>
+      <div class="center"><button class="btn" id="startFallback">Start Game</button></div>
+      <p class="note">Chinese appears with characters on top and pinyin below.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+const vocab=[
+{h:'会',p:'huì',e:'can'}, {h:'说',p:'shuō',e:'to speak'}, {h:'妈妈',p:'māma',e:'mother'}, {h:'菜',p:'cài',e:'dish / food'}, {h:'很',p:'hěn',e:'very'}, {h:'好吃',p:'hǎochī',e:'delicious'}, {h:'做',p:'zuò',e:'to make / cook'}, {h:'写',p:'xiě',e:'to write'}, {h:'汉字',p:'Hànzì',e:'Chinese character'}, {h:'字',p:'zì',e:'character'}, {h:'怎么',p:'zěnme',e:'how'}, {h:'读',p:'dú',e:'to read / pronounce'}, {h:'请',p:'qǐng',e:'please'}, {h:'问',p:'wèn',e:'to ask'}, {h:'今天',p:'jīntiān',e:'today'}, {h:'号',p:'hào',e:'date / number'}, {h:'月',p:'yuè',e:'month'}, {h:'星期',p:'xīngqī',e:'week / weekday'}, {h:'昨天',p:'zuótiān',e:'yesterday'}, {h:'明天',p:'míngtiān',e:'tomorrow'}, {h:'去',p:'qù',e:'to go'}, {h:'学校',p:'xuéxiào',e:'school'}, {h:'看',p:'kàn',e:'to read / watch / look'}, {h:'书',p:'shū',e:'book'}
+];
+const pinyin={我:'wǒ',你:'nǐ',他:'tā',会:'huì',说:'shuō',汉语:'Hànyǔ',中文:'Zhōngwén',这个:'zhège',菜:'cài',很:'hěn',好吃:'hǎochī',字:'zì',怎么:'zěnme',读:'dú',妈妈:'māma',做:'zuò',中国菜:'Zhōngguó cài',写:'xiě',汉字:'Hànzì',请:'qǐng',今天:'jīntiān',几:'jǐ',号:'hào',明天:'míngtiān',昨天:'zuótiān',去:'qù',学校:'xuéxiào',看:'kàn',书:'shū',是:'shì',星期一:'xīngqīyī',在:'zài',有:'yǒu',什么:'shénme',谁:'shéi',哪儿:'nǎr',月:'yuè',问:'wèn'};
+const grammar=[
+{parts:['我','blank','说汉语'],ans:'会',opts:['在','会','有','是']},
+{parts:['这个字','怎么','blank'],ans:'读',opts:['读','看','做','去']},
+{parts:['这个菜','很','blank'],ans:'好吃',opts:['好吃','学校','星期','妈妈']},
+{parts:['今天','blank','号'],ans:'几',opts:['几','什么','谁','哪儿']},
+{parts:['我','明天','blank','学校'],ans:'去',opts:['去','读','写','说']},
+{parts:['我妈妈','会','blank','中国菜'],ans:'做',opts:['做','看','问','读']},
+{parts:['我','会','blank','汉字'],ans:'写',opts:['写','去','问','看']},
+{parts:['昨天','我','blank','书'],ans:'看',opts:['看','说','做','号']},
+{parts:['请','blank','这个字'],ans:'读',opts:['读','月','星期','妈妈']},
+{parts:['今天','是','blank'],ans:'星期一',opts:['星期一','学校','汉字','好吃']}
+];
+const dragQs=[
+{en:'I can speak Chinese.',ans:['我','会','说','汉语'],extra:['很','书']},
+{en:'This dish is delicious.',ans:['这个','菜','很','好吃'],extra:['会','学校']},
+{en:'How do you read this character?',ans:['这个','字','怎么','读'],extra:['说','去']},
+{en:'My mother can cook Chinese food.',ans:['我','妈妈','会','做','中国菜'],extra:['看','书']},
+{en:'I can write Chinese characters.',ans:['我','会','写','汉字'],extra:['读','菜']},
+{en:'What is today’s date?',ans:['今天','几','号'],extra:['星期','学校']},
+{en:'Tomorrow I will go to school.',ans:['明天','我','去','学校'],extra:['昨天','看']},
+{en:'Yesterday I read a book.',ans:['昨天','我','看','书'],extra:['会','月']},
+{en:'Today is Monday.',ans:['今天','是','星期一'],extra:['号','妈妈']},
+{en:'Please read this character.',ans:['请','读','这个','字'],extra:['去','菜']}
+];
+const outputQs=[
+{en:'I can speak Chinese.',accepted:['wo hui shuo hanyu','wo hui shuo zhongwen']},
+{en:'How do you read this character?',accepted:['zhege zi zenme du','zhe ge zi zenme du']}
+];
+let state={score:0,total:0,idx:0,qs:[],locked:false};
+const app=document.getElementById('app');
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function hp(h,p){return '<span class="hanzi">'+esc(h)+'</span><span class="pinyin">'+esc(p||pinyin[h]||'')+'</span>'}
+function top(title){return '<div class="topbar"><span class="pill">'+title+'</span><span class="pill">Score: '+state.score+'/'+state.total+'</span></div>'}
+function home(){app.innerHTML='<h1>Welcome, Seamus!</h1><p class="subtitle">HSK 1 Lesson 6-7 Chinese Challenge<br>Practice vocabulary, grammar, translation, and pinyin sentences.</p><div class="center"><button class="btn" id="startBtn">Start Game</button></div><p class="note">Chinese appears with characters on top and pinyin below.</p>';document.getElementById('startBtn').onclick=startGame}
+function startGame(){state={score:0,total:0,idx:0,qs:makeVocabQs(),locked:false};renderVocab()}
+function makeVocabQs(){return shuffle(vocab).slice(0,16).map((v,i)=>{if(i%3===0){return {type:'e2c',q:v.e,ans:v.h,opts:shuffle([v,...shuffle(vocab.filter(x=>x.h!==v.h)).slice(0,3)])}}return {type:'c2e',q:v,ans:v.e,opts:shuffle([v.e,...shuffle(vocab.filter(x=>x.h!==v.h)).slice(0,3).map(x=>x.e)])}})}
+function renderVocab(){state.locked=false;let q=state.qs[state.idx];app.innerHTML=top('Level 1: Vocabulary')+'<div class="progress">Question '+(state.idx+1)+'/'+state.qs.length+'</div><div class="question">'+(q.type==='c2e'?hp(q.q.h,q.q.p):esc(q.q))+'</div><div class="options" id="opts"></div><div id="fb" class="feedback"></div><div class="center"><button id="next" class="btn hidden">Next</button></div>';let box=document.getElementById('opts');q.opts.forEach(o=>{let b=document.createElement('button');b.className='option';let val=q.type==='e2c'?o.h:o;b.dataset.val=val;b.innerHTML=q.type==='e2c'?hp(o.h,o.p):esc(o);b.onclick=()=>chooseVocab(b,val);box.appendChild(b)});document.getElementById('next').onclick=nextVocab}
+function chooseVocab(btn,val){if(state.locked)return;state.locked=true;state.total++;let q=state.qs[state.idx];let ok=val===q.ans;btn.classList.add(ok?'correct':'wrong');if(ok){state.score++;fb.textContent='Correct!'}else{fb.innerHTML='Correct answer: '+(q.type==='e2c'?hp(q.ans,pinyin[q.ans]):esc(q.ans));document.querySelectorAll('.option').forEach(b=>{if(b.dataset.val===q.ans)b.classList.add('correct')})}next.classList.remove('hidden')}
+function nextVocab(){state.idx++;if(state.idx<state.qs.length)renderVocab();else{state.idx=0;state.qs=shuffle(grammar).slice(0,10);renderGrammar()}}
+function sent(parts){return parts.map(x=>x==='blank'?'<span class="blank">_____</span>':hp(x,pinyin[x])).join(' ')}
+function renderGrammar(){state.locked=false;let q=state.qs[state.idx];app.innerHTML=top('Level 2: Grammar Choice')+'<div class="progress">Question '+(state.idx+1)+'/10</div><div class="sentence">'+sent(q.parts)+'</div><div class="options" id="opts"></div><div id="fb" class="feedback"></div><div class="center"><button id="next" class="btn hidden">Next</button></div>';shuffle(q.opts).forEach(o=>{let b=document.createElement('button');b.className='option small';b.dataset.val=o;b.innerHTML=hp(o,pinyin[o]);b.onclick=()=>chooseGrammar(b,o);opts.appendChild(b)});next.onclick=nextGrammar}
+function chooseGrammar(btn,val){if(state.locked)return;state.locked=true;state.total++;let q=state.qs[state.idx];let ok=val===q.ans;btn.classList.add(ok?'correct':'wrong');if(ok){state.score++;fb.textContent='Correct!'}else{fb.innerHTML='Correct answer: '+hp(q.ans,pinyin[q.ans]);document.querySelectorAll('.option').forEach(b=>{if(b.dataset.val===q.ans)b.classList.add('correct')})}next.classList.remove('hidden')}
+function nextGrammar(){state.idx++;if(state.idx<10)renderGrammar();else{state.idx=0;state.qs=shuffle(dragQs).slice(0,10);renderDrag()}}
+let selectedTile=null;
+function renderDrag(){let q=state.qs[state.idx];let tiles=shuffle([...q.ans,...q.extra]);app.innerHTML=top('Level 3: Drag Translation')+'<div class="progress">Question '+(state.idx+1)+'/10</div><div class="question">'+esc(q.en)+'</div><div class="answerArea" id="answerArea"></div><div class="tileBank" id="bank"></div><div id="fb" class="feedback"></div><div class="center"><button class="btn" id="checkBtn">Check Answer</button><button id="next" class="btn hidden">Next</button></div>';q.ans.forEach(()=>{let b=document.createElement('div');b.className='answerBox';b.ondragover=e=>e.preventDefault();b.ondrop=e=>drop(e,b);b.onclick=()=>{if(selectedTile){b.innerHTML='';b.appendChild(selectedTile);selectedTile.classList.remove('correct');selectedTile=null}};answerArea.appendChild(b)});tiles.forEach(t=>{let d=document.createElement('div');d.className='tile small';d.draggable=true;d.dataset.word=t;d.innerHTML=hp(t,pinyin[t]);d.ondragstart=e=>{selectedTile=d;e.dataTransfer.setData('text/plain',t)};d.onclick=()=>{selectedTile=d;document.querySelectorAll('.tile').forEach(x=>x.classList.remove('correct'));d.classList.add('correct')};bank.appendChild(d)});checkBtn.onclick=checkDrag;next.onclick=nextDrag}
+function drop(e,box){e.preventDefault();let t=selectedTile;if(!t)return;box.innerHTML='';box.appendChild(t);t.classList.remove('correct');selectedTile=null}
+function checkDrag(){let q=state.qs[state.idx];let boxes=[...document.querySelectorAll('.answerBox')];let ans=boxes.map(b=>b.firstElementChild?b.firstElementChild.dataset.word:'');let ok=ans.join('|')===q.ans.join('|');state.total++;boxes.forEach((b,i)=>b.classList.add(ans[i]===q.ans[i]?'correct':'wrong'));if(ok){state.score++;fb.textContent='Correct!'}else{fb.innerHTML='Correct answer: '+q.ans.map(w=>hp(w,pinyin[w])).join(' ')}checkBtn.disabled=true;next.classList.remove('hidden')}
+function nextDrag(){state.idx++;if(state.idx<10)renderDrag();else{state.idx=0;renderOutput()}}
+function clean(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ü/g,'u').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim()}
+function renderOutput(){let q=outputQs[state.idx];app.innerHTML=top('Level 4: Pinyin Sentence')+'<div class="progress">Question '+(state.idx+1)+'/2</div><div class="question">Type the pinyin without tones:<br><b>'+esc(q.en)+'</b></div><input id="pin" class="inputBox" placeholder="Example: wo hui shuo hanyu"><div id="fb" class="feedback"></div><div class="center"><button class="btn" id="checkBtn">Check Answer</button><button id="next" class="btn hidden">Next</button></div>';checkBtn.onclick=checkOutput;next.onclick=nextOutput}
+function checkOutput(){let q=outputQs[state.idx];let val=clean(pin.value);let ok=q.accepted.some(a=>clean(a)===val);state.total++;pin.classList.add(ok?'correct':'wrong');if(ok){state.score++;fb.textContent='Correct!'}else{fb.textContent='Possible answer: '+q.accepted[0]}checkBtn.disabled=true;next.classList.remove('hidden')}
+function nextOutput(){state.idx++;if(state.idx<2)renderOutput();else final()}
+function final(){let pct=Math.round(state.score/state.total*100);app.innerHTML='<h1>Great job, Seamus!</h1><div class="score">'+pct+'%</div><p class="subtitle">Final score: '+state.score+'/'+state.total+'</p><div class="center"><button class="btn" id="again">Play Again</button></div>';again.onclick=startGame}
+document.body.classList.add('ready');home();
+})();
+</script>
+</body>
+</html>
